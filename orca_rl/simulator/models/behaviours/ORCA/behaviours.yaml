@@ -1,0 +1,255 @@
+orcabehaviours:
+  default:
+    max_speed: 2.2
+    radius: 0.25
+    time_horizon: 15
+    time_horizon_obst: 15
+    max_neighbors: 50
+    neighbor_dist: 2
+    velocity: [0.0, 0.0]
+  non-reactive:
+    max_speed: 0.9
+    radius: 0.25
+    time_horizon: 15
+    time_horizon_obst: 15
+    max_neighbors: 50
+    neighbor_dist: 0.4
+    velocity: [0.0, 0.0]
+  shy:
+    max_speed: 1.25
+    radius: 0.25
+    time_horizon: 31
+    time_horizon_obst: 31
+    max_neighbors: 7
+    neighbor_dist: 5
+    velocity: [0.0, 0.0]
+  tense:
+    max_speed: 1.55
+    radius: 0.25
+    time_horizon: 12
+    time_horizon_obst: 12
+    max_neighbors: 63
+    neighbor_dist: 29
+    velocity: [0.0, 0.0]
+  assertive:
+    max_speed: 1.55
+    radius: 0.25
+    time_horizon: 32
+    time_horizon_obst: 32
+    max_neighbors: 23
+    neighbor_dist: 15
+    velocity: [0.0, 0.0]
+  aggressive:
+    max_speed: 1.55
+    radius: 0.25
+    time_horizon: 31
+    time_horizon_obst: 31
+    max_neighbors: 20
+    neighbor_dist: 15
+    velocity: [0.0, 0.0]
+  impulsive:
+    max_speed: 1.55
+    radius: 0.25
+    time_horizon: 90
+    time_horizon_obst: 90
+    max_neighbors: 2
+    neighbor_dist: 30
+    velocity: [0.0, 0.0]
+eitherbehaviours:
+  shy-or-aggressive:
+    behaviors: ["shy", "aggressive"]
+    weights: [0.7, 0.3]      
+  mix-three:
+    behaviors: ["tense", "assertive", "non-reactive"]        
+  diverse-crowd:
+    behaviors: ["shy", "tense", "assertive", "aggressive", "non-reactive"]
+    weights: [0.2, 0.2, 0.3, 0.1, 0.2]
+  diverse-crowd-mostly-non-reactive-0:
+    behaviors: ["shy", "tense", "non-reactive", "aggressive", "assertive", "impulsive"]
+    weights: [0.2, 0.1, 0.25, 0.15, 0.2, 0.1]
+  diverse-crowd-mostly-non-reactive-1:
+    behaviors: ["shy", "tense", "non-reactive", "aggressive", "assertive", "impulsive"]
+    weights: [0.2, 0.1, 0.30, 0.1, 0.2, 0.1]
+  diverse-crowd-mostly-non-reactive-2:
+    behaviors: ["shy", "tense", "non-reactive", "aggressive", "assertive", "impulsive"]
+    weights: [0.2, 0.1, 0.35, 0.1, 0.15, 0.1]
+  diverse-crowd-mostly-non-reactive-3:
+    behaviors: ["shy", "tense", "non-reactive", "aggressive", "assertive", "impulsive"]
+    weights: [0.2, 0.1, 0.4, 0.1, 0.1, 0.1]
+  diverse-crowd-mostly-non-reactive-4:
+    behaviors: ["shy", "tense", "non-reactive", "aggressive", "assertive", "impulsive"]
+    weights: [0.1, 0.1, 0.5, 0.1, 0.1, 0.1]
+  diverse-crowd-mostly-shy-0:
+    behaviors: ["shy", "assertive", "tense", "non-reactive", "aggressive", "impulsive"]
+    weights: [0.50, 0.15, 0.12, 0.10, 0.05, 0.08]
+  diverse-crowd-mostly-shy-1:
+    behaviors: ["shy", "assertive", "tense", "non-reactive", "aggressive", "impulsive"]
+    weights: [0.65, 0.12, 0.08, 0.06, 0.03, 0.06]
+  diverse-crowd-mostly-shy-2:
+    behaviors: ["shy", "assertive", "tense", "non-reactive", "aggressive", "impulsive"]
+    weights: [0.80, 0.07, 0.05, 0.03, 0.02, 0.03]
+  diverse-crowd-nr30-shy:
+    behaviors: ["non-reactive", "shy", "assertive", "tense", "aggressive", "impulsive"]
+    weights: [0.30, 0.35, 0.15, 0.10, 0.05, 0.05]
+  diverse-crowd-nr30-alert:
+    behaviors: ["non-reactive", "tense", "assertive", "shy", "aggressive", "impulsive"]
+    weights: [0.30, 0.25, 0.25, 0.10, 0.05, 0.05]
+  diverse-crowd-nr30-chaotic:
+    behaviors: ["non-reactive", "aggressive", "impulsive", "assertive", "tense", "shy"]
+    weights: [0.30, 0.20, 0.20, 0.15, 0.10, 0.05]
+  diverse-crowd-nr30-balanced:
+    behaviors: ["non-reactive", "shy", "tense", "assertive", "aggressive", "impulsive"]
+    weights: [0.30, 0.14, 0.14, 0.14, 0.14, 0.14]
+  shy-nr-binary-80-20:
+    behaviors: ["shy", "non-reactive"]
+    weights: [0.80, 0.20]
+  shy-nr-binary-70-30:
+    behaviors: ["shy", "non-reactive"]
+    weights: [0.70, 0.30]
+  shy-nr-binary-60-40:
+    behaviors: ["shy", "non-reactive"]
+    weights: [0.60, 0.40]
+  shy-nr-binary-50-50:
+    behaviors: ["shy", "non-reactive"]
+    weights: [0.50, 0.50]
+  diverse-crowd-nr30-shy50:
+    behaviors: ["non-reactive", "shy", "assertive", "tense", "aggressive", "impulsive"]
+    weights: [0.30, 0.50, 0.08, 0.06, 0.04, 0.02]
+  diverse-crowd-nr30-shy60:
+    behaviors: ["non-reactive", "shy", "assertive", "tense", "aggressive", "impulsive"]
+    weights: [0.30, 0.60, 0.04, 0.03, 0.02, 0.01]
+  diverse-crowd-nr20-shy60:
+    behaviors: ["non-reactive", "shy", "assertive", "tense", "aggressive", "impulsive"]
+    weights: [0.20, 0.60, 0.08, 0.06, 0.04, 0.02]
+  diverse-crowd-nr20-shy40:
+    behaviors: ["non-reactive", "shy", "assertive", "tense", "aggressive", "impulsive"]
+    weights: [0.20, 0.40, 0.15, 0.12, 0.08, 0.05]
+  shy-impulsive-95-05:
+    behaviors: ["shy", "impulsive"]
+    weights: [0.95, 0.05]
+  shy-impulsive-90-10:
+    behaviors: ["shy", "impulsive"]
+    weights: [0.90, 0.10]
+  shy-impulsive-85-15:
+    behaviors: ["shy", "impulsive"]
+    weights: [0.85, 0.15]
+  nr30-shy-micro-impulsive:
+    behaviors: ["non-reactive", "shy", "impulsive"]
+    weights: [0.30, 0.62, 0.08]
+  impulsive-60-shy-40:
+    behaviors: ["impulsive", "shy"]
+    weights: [0.60, 0.40]
+  impulsive-50-shy-30-assertive-20:
+    behaviors: ["impulsive", "shy", "assertive"]
+    weights: [0.50, 0.30, 0.20]
+  impulsive-40-shy-40-tense-20:
+    behaviors: ["impulsive", "shy", "tense"]
+    weights: [0.40, 0.40, 0.20]
+  impulsive-70-shy-20-assertive-10:
+    behaviors: ["impulsive", "shy", "assertive"]
+    weights: [0.70, 0.20, 0.10]
+  impulsive-70-tense-20-assertive-10:
+    behaviors: ["impulsive", "tense", "assertive"]
+    weights: [0.70, 0.20, 0.10]
+  impulsive-61-shy-39:
+    behaviors: ["impulsive", "shy"]
+    weights: [0.61, 0.39]
+  impulsive-63-shy-37:
+    behaviors: ["impulsive", "shy"]
+    weights: [0.63, 0.37]
+  impulsive-65-shy-35:
+    behaviors: ["impulsive", "shy"]
+    weights: [0.65, 0.35]
+  impulsive-67-shy-33:
+    behaviors: ["impulsive", "shy"]
+    weights: [0.67, 0.33]
+  impulsive-69-shy-31:
+    behaviors: ["impulsive", "shy"]
+    weights: [0.69, 0.31]
+  impulsive-50-assertive-30-shy-20:
+    behaviors: ["impulsive", "assertive", "shy"]
+    weights: [0.50, 0.30, 0.20]
+  impulsive-50-aggressive-30-shy-20:
+    behaviors: ["impulsive", "aggressive", "shy"]
+    weights: [0.50, 0.30, 0.20]
+  impulsive-40-assertive-40-shy-20:
+    behaviors: ["impulsive", "assertive", "shy"]
+    weights: [0.40, 0.40, 0.20]
+  impulsive-40-aggressive-40-shy-20:
+    behaviors: ["impulsive", "aggressive", "shy"]
+    weights: [0.40, 0.40, 0.20]
+  impulsive-50-assertive-25-aggressive-25:
+    behaviors: ["impulsive", "assertive", "aggressive"]
+    weights: [0.50, 0.25, 0.25]
+  assertive-50-impulsive-30-shy-20:
+    behaviors: ["assertive", "impulsive", "shy"]
+    weights: [0.50, 0.30, 0.20]
+  aggressive-50-impulsive-30-shy-20:
+    behaviors: ["aggressive", "impulsive", "shy"]
+    weights: [0.50, 0.30, 0.20]
+  assertive-40-aggressive-40-impulsive-20:
+    behaviors: ["assertive", "aggressive", "impulsive"]
+    weights: [0.40, 0.40, 0.20]
+  assertive-70-impulsive-20-shy-10:
+    behaviors: ["assertive", "impulsive", "shy"]
+    weights: [0.70, 0.20, 0.10]
+  aggressive-70-impulsive-20-shy-10:
+    behaviors: ["aggressive", "impulsive", "shy"]
+    weights: [0.70, 0.20, 0.10]
+  impulsive-40-assertive-20-aggressive-20-shy-20:
+    behaviors: ["impulsive", "assertive", "aggressive", "shy"]
+    weights: [0.40, 0.20, 0.20, 0.20]
+  impulsive-35-assertive-25-aggressive-25-shy-15:
+    behaviors: ["impulsive", "assertive", "aggressive", "shy"]
+    weights: [0.35, 0.25, 0.25, 0.15]
+  impulsive-30-assertive-30-aggressive-20-shy-20:
+    behaviors: ["impulsive", "assertive", "aggressive", "shy"]
+    weights: [0.30, 0.30, 0.20, 0.20]
+  impulsive-45-assertive-20-aggressive-20-tense-15:
+    behaviors: ["impulsive", "assertive", "aggressive", "tense"]
+    weights: [0.45, 0.20, 0.20, 0.15]
+  impulsive-50-nr-30-shy-20:
+    behaviors: ["impulsive", "non-reactive", "shy"]
+    weights: [0.50, 0.30, 0.20]
+  impulsive-60-nr-30-shy-10:
+    behaviors: ["impulsive", "non-reactive", "shy"]
+    weights: [0.60, 0.30, 0.10]
+  impulsive-55-assertive-25-nr-20:
+    behaviors: ["impulsive", "assertive", "non-reactive"]
+    weights: [0.55, 0.25, 0.20]
+  impulsive-45-assertive-25-nr-20-shy-10:
+    behaviors: ["impulsive", "assertive", "non-reactive", "shy"]
+    weights: [0.45, 0.25, 0.20, 0.10]
+  shy-tense-80-20:
+    behaviors: ["shy", "tense"]
+    weights: [0.80, 0.20]
+  shy-tense-60-40:
+    behaviors: ["shy", "tense"]
+    weights: [0.60, 0.40]
+  shy-impulsive-70-30:
+    behaviors: ["shy", "impulsive"]
+    weights: [0.70, 0.30]
+  shy-impulsive-50-50:
+    behaviors: ["shy", "impulsive"]
+    weights: [0.50, 0.50]
+  tense-impulsive-50-50:
+    behaviors: ["tense", "impulsive"]
+    weights: [0.50, 0.50]
+  crowd-no-nr-shy-dominant:
+    behaviors: ["shy", "assertive", "aggressive", "tense"]
+    weights: [0.50, 0.25, 0.15, 0.10]
+  crowd-no-nr-assertive-dominant:
+    behaviors: ["assertive", "shy", "tense", "aggressive"]
+    weights: [0.50, 0.20, 0.20, 0.10]
+  crowd-no-nr-tense-dominant:
+    behaviors: ["tense", "assertive", "aggressive", "shy"]
+    weights: [0.50, 0.20, 0.20, 0.10]
+  crowd-no-nr-balanced:
+    behaviors: ["shy", "assertive", "aggressive", "tense", "impulsive"]
+    weights: [0.25, 0.25, 0.20, 0.20, 0.10]
+  crowd-impulsive-shy-tense:
+    behaviors: ["shy", "impulsive", "tense", "assertive"]
+    weights: [0.40, 0.30, 0.20, 0.10]
+  diverse-uniform-nr5:
+    behaviors: ["shy", "tense", "assertive", "aggressive", "impulsive", "non-reactive"]
+    weights: [0.19, 0.19, 0.19, 0.19, 0.19, 0.05]

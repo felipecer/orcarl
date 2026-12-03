@@ -1,0 +1,10 @@
+ORCA-RL
+Copyright 2026 Felipe Cerda
+https://github.com/felipecer/orcarl
+
+This product includes the RVO2 Library (engine/rvo2)
+Copyright 2008 University of North Carolina at Chapel Hill
+http://gamma.cs.unc.edu/RVO2/
+Licensed under the Apache License, Version 2.0.
+Agent.h, KdTree.h, Obstacle.h and RVOSimulator.h were modified to give the
+ORCA-RL wrapper access to the simulator's internals.

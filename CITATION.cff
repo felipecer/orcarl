@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use ORCA-RL in your work, please cite it as below."
+type: software
+title: "ORCA-RL: a lightweight 2D social-navigation platform for reinforcement learning"
+authors:
+  - family-names: "Cerda"
+    given-names: "Felipe"
+version: 0.1.0
+date-released: 2026-12-03
+license: Apache-2.0
+repository-code: "https://github.com/felipecer/orcarl"

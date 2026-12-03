@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=64", "wheel", "pybind11>=2.10"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "orca-rl"
+version = "0.1.0"
+description = "Lightweight 2D social-navigation platform for reinforcement learning, built on ORCA (RVO2) and Gymnasium"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Felipe Cerda" }]
+keywords = ["reinforcement-learning", "social-navigation", "orca", "rvo2", "gymnasium"]
+dependencies = [
+    "numpy>=1.26,<2",
+    "gymnasium>=0.29.1,<0.30",
+    "pydantic>=2.8,<3",
+    "PyYAML>=6.0",
+    "pygame>=2.5.2",
+    "imageio[ffmpeg]>=2.30",
+]
+
+[project.optional-dependencies]
+train = ["stable-baselines3>=2.3.2,<2.4", "tensorboard>=2.16", "tqdm", "rich"]
+dev = ["pytest"]
+
+[project.urls]
+Repository = "https://github.com/felipecer/orcarl"
+
+[tool.setuptools.packages.find]
+include = ["orca_rl*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.yaml"]
+orca_rl = ["simulator/worlds/**/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: runs full station episodes"]
