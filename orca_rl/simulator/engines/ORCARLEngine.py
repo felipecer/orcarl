@@ -28,6 +28,9 @@ class ORCARLEngine(SimulationEngine):
         self.normalized = True
         self.agent_goals = {}
         self.obstacle_shapes = []
+        # With record_orca_stats on, orca_stats holds the diagnostics of the last step
+        self.record_orca_stats = False
+        self.orca_stats = None
 
     def set_agent_defaults(self, agent_idx, agent_defaults):
         self.sim.set_agent_neighbor_dist(
@@ -179,7 +182,10 @@ class ORCARLEngine(SimulationEngine):
             steps (int): Number of steps the simulation should execute.
         """
         self.apply_pref_vel_man_updates()
-        self.wrapper.do_step()
+        if self.record_orca_stats:
+            self.orca_stats = self.wrapper.do_step_with_stats()
+        else:
+            self.wrapper.do_step()
 
     def store_pref_vel_man_update(self, agent_id: int, velocity: Tuple[float, float]):
         """

@@ -146,6 +146,14 @@ namespace RL_EXTENSIONS
     computeDistancesToGoal();
   };
 
+  void RVO2_RL_Wrapper::do_step(std::vector<RVO::OrcaAgentStepStats> &stats)
+  {
+    rvo_simulator_->doStep(stats);
+    stepcount_++;
+    computeAllAgentsPositions();
+    computeDistancesToGoal();
+  };
+
   std::size_t RVO2_RL_Wrapper::getStepCount()
   {
     return stepcount_;

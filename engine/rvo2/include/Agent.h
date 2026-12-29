@@ -41,6 +41,7 @@
  */
 
 #include "Definitions.h"
+#include "OrcaStats.h"
 #include "RVOSimulator.h"
 namespace RL_EXTENSIONS { class RVO2_RL_Wrapper; }
 namespace RVO
@@ -66,6 +67,14 @@ namespace RVO
 		 * \brief      Computes the new velocity of this agent.
 		 */
 		void computeNewVelocity();
+
+		/**
+		 * \brief      Overload of computeNewVelocity() that also reports whether
+		 *             ORCA's 2-D linear program was feasible. Calls the original
+		 *             and leaves the computed velocity unchanged.
+		 * \param      stats  Receives the diagnostics of this computation.
+		 */
+		void computeNewVelocity(OrcaAgentStepStats &stats);
 
 		/**
 		 * \brief      Inserts an agent neighbor into the set of neighbors of

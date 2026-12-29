@@ -182,6 +182,32 @@ namespace RVO {
 		globalTime_ += timeStep_;
 	}
 
+	void RVOSimulator::doStep(std::vector<OrcaAgentStepStats> &stats)
+	{
+		/* Same as doStep(), with the per-agent overload of computeNewVelocity.
+		 * Each iteration writes only its own entry of stats. */
+		stats.assign(agents_.size(), OrcaAgentStepStats());
+
+		kdTree_->buildAgentTree();
+
+#ifdef _OPENMP
+#pragma omp parallel for
+#endif
+		for (int i = 0; i < static_cast<int>(agents_.size()); ++i) {
+			agents_[i]->computeNeighbors();
+			agents_[i]->computeNewVelocity(stats[i]);
+		}
+
+#ifdef _OPENMP
+#pragma omp parallel for
+#endif
+		for (int i = 0; i < static_cast<int>(agents_.size()); ++i) {
+			agents_[i]->update();
+		}
+
+		globalTime_ += timeStep_;
+	}
+
 	size_t RVOSimulator::getAgentAgentNeighbor(size_t agentNo, size_t neighborNo) const
 	{
 		return agents_[agentNo]->agentNeighbors_[neighborNo].second->id_;

@@ -44,6 +44,7 @@
 #include <limits>
 #include <vector>
 
+#include "OrcaStats.h"
 #include "Vector2.h"
 namespace RL_EXTENSIONS { class RVO2_RL_Wrapper; }
 namespace RVO
@@ -227,6 +228,15 @@ namespace RVO
 		 *             each agent.
 		 */
 		void doStep();
+
+		/**
+		 * \brief      Overload of doStep() that also reports, per agent, whether
+		 *             ORCA's 2-D linear program was feasible at this step. The
+		 *             motion is identical to doStep().
+		 * \param      stats  Resized to the number of agents; entry i belongs to
+		 *                    agent i.
+		 */
+		void doStep(std::vector<OrcaAgentStepStats> &stats);
 
 		/**
 		 * \brief      Returns the specified agent neighbor of the specified

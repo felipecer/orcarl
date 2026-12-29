@@ -84,6 +84,12 @@ namespace RL_EXTENSIONS
 
     float getLidarRange() const;
     void do_step();
+    /**
+     * Overload of do_step() that also fills, per agent, the ORCA feasibility
+     * diagnostics of this step (see RVO::OrcaAgentStepStats). The motion is
+     * identical to do_step().
+     */
+    void do_step(std::vector<RVO::OrcaAgentStepStats> &stats);
     std::size_t getStepCount();
     void resetStepCount();
 

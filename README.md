@@ -122,6 +122,18 @@ in `orca_rl/simulator/worlds/metro/metro_level_0.yaml`.
 - **Reward**: -1 per step, a bonus for reaching the goal that grows with the time saved, and a distance-based term when the
   episode is truncated.
 
+## Measuring ORCA's guarantee
+
+ORCA guarantees a collision-free velocity when its linear program has a solution. In dense crowds it may have none, and
+ORCA then uses the velocity that least violates the constraints. To count how often that happens in a scenario:
+
+```bash
+python examples/measure_orca.py --env circle --level 0 --episodes 100
+```
+
+In your own code, set `env.engine.record_orca_stats = True` and read `env.engine.orca_stats["lp2_infeasible"]` after each
+step: a boolean array with one entry per agent. The motion is the same with the count on or off.
+
 ## Repository layout
 
 | Path | Content |
@@ -130,7 +142,7 @@ in `orca_rl/simulator/worlds/metro/metro_level_0.yaml`.
 | `orca_rl/environments/` | Gymnasium environments |
 | `orca_rl/simulator/` | Simulation engine, YAML models, behaviour profiles and worlds |
 | `orca_rl/rendering/` | Pygame and text renderers |
-| `examples/` | Run an episode, train an agent |
+| `examples/` | Run an episode, train an agent, measure ORCA's guarantee |
 | `tests/` | Test suite (`pip install ".[dev]"`, then `pytest`) |
 
 ## Citation

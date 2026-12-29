@@ -1,3 +1,4 @@
+#include <pybind11/numpy.h>
 #include <pybind11/pybind11.h>
 #include <pybind11/stl.h>
 #include "RVO2_RL_Wrapper.h"
@@ -62,7 +63,36 @@ PYBIND11_MODULE(rvo2_rl, m)
                          "Returns the internal RVOSimulator (mutable)")
                     .def("get_step_count", &RL_EXTENSIONS::RVO2_RL_Wrapper::getStepCount)
                     .def("reset_step_count", &RL_EXTENSIONS::RVO2_RL_Wrapper::resetStepCount)
-                    .def("do_step", &RL_EXTENSIONS::RVO2_RL_Wrapper::do_step);
+                    .def("do_step", static_cast<void (W::*)()>(&W::do_step))
+                    .def("do_step_with_stats",
+                         [](W &self)
+                         {
+                              std::vector<RVO::OrcaAgentStepStats> stats;
+                              self.do_step(stats);
+                              const py::ssize_t n = static_cast<py::ssize_t>(stats.size());
+                              py::array_t<bool> infeasible(n), onObstacle(n);
+                              py::array_t<uint32_t> agentLines(n), obstacleLines(n);
+                              auto a = infeasible.mutable_unchecked<1>();
+                              auto b = onObstacle.mutable_unchecked<1>();
+                              auto c = agentLines.mutable_unchecked<1>();
+                              auto d = obstacleLines.mutable_unchecked<1>();
+                              for (py::ssize_t i = 0; i < n; ++i)
+                              {
+                                   a(i) = stats[i].lp2Infeasible;
+                                   b(i) = stats[i].infeasibleOnObstacle;
+                                   c(i) = static_cast<uint32_t>(stats[i].numAgentLines);
+                                   d(i) = static_cast<uint32_t>(stats[i].numObstacleLines);
+                              }
+                              py::dict out;
+                              out["lp2_infeasible"] = infeasible;
+                              out["infeasible_on_obstacle"] = onObstacle;
+                              out["num_agent_lines"] = agentLines;
+                              out["num_obstacle_lines"] = obstacleLines;
+                              return out;
+                         },
+                         "Same step as do_step(); returns numpy arrays indexed by agent id. "
+                         "lp2_infeasible is True where no velocity satisfies every ORCA "
+                         "constraint and the 'safest possible' velocity was used.");
      bind_wrapper_general_purpose_functions(cls);
      bind_wrapper_goals(cls);
      bind_wrapper_observation(cls);

@@ -357,6 +357,28 @@ namespace RVO {
 		}
 	}
 
+	void Agent::computeNewVelocity(OrcaAgentStepStats &stats)
+	{
+		/* The original computation, unchanged: it sets newVelocity_ and leaves
+		 * the ORCA lines of this step in orcaLines_ (obstacle lines first, then
+		 * one line per agent neighbor). */
+		computeNewVelocity();
+
+		const size_t numAgentLines = agentNeighbors_.size();
+		const size_t numObstLines = orcaLines_.size() - numAgentLines;
+
+		/* Re-run the 2-D program on a scratch result: linearProgram2 is
+		 * deterministic, so lineFail is the value the original call obtained.
+		 * newVelocity_ is not touched. */
+		Vector2 probe;
+		const size_t lineFail = linearProgram2(orcaLines_, maxSpeed_, prefVelocity_, false, probe);
+
+		stats.lp2Infeasible = lineFail < orcaLines_.size();
+		stats.infeasibleOnObstacle = stats.lp2Infeasible && lineFail < numObstLines;
+		stats.numAgentLines = numAgentLines;
+		stats.numObstacleLines = numObstLines;
+	}
+
 	void Agent::insertAgentNeighbor(const Agent *agent, float &rangeSq)
 	{
 		if (this != agent) {

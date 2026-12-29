@@ -71,7 +71,7 @@ void init_rvo2simulator(py::module &m)
               py::arg("vertices"))
          .def("process_obstacles", &RVO::RVOSimulator::processObstacles)
          // simulation step
-         .def("do_step", &RVO::RVOSimulator::doStep)
+         .def("do_step", static_cast<void (RVO::RVOSimulator::*)()>(&RVO::RVOSimulator::doStep))
          // getters: agents
          .def("get_num_agents", &RVO::RVOSimulator::getNumAgents)
          .def("get_agent_position", &RVO::RVOSimulator::getAgentPosition, py::arg("agent_id"))
